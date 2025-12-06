@@ -1,0 +1,47 @@
+# Enable URL Rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Set base directory - UPDATED FOR YOUR PATH
+    RewriteBase /task-manager-php/backend/
+    
+    # Don't rewrite if file exists
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Route all requests to index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Allow access from any origin (CORS)
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PATCH, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, user-id"
+</IfModule>
+```
+
+**3. SAVE the file (Ctrl+S)**
+
+---
+
+### **Step 2: Restart Apache**
+
+**XAMPP Control Panel:**
+1. Click **Stop** next to Apache
+2. Wait 3 seconds
+3. Click **Start** next to Apache
+
+---
+
+### **Step 3: Test Backend**
+
+**Open browser:**
+```
+http://localhost/task-manager-php/backend
